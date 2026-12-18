@@ -4,59 +4,51 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nautilus LCD YouTube</title>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Nautilus LCD</title>
 
 <style>
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 html, body {
-    width: 100%;
-    height: 100%;
-    background: black;
-    overflow: hidden;
-}
-
-.screen {
-    position: fixed;
-    inset: 0;
-    width: 100vw;
-    height: 100vh;
-    overflow: hidden;
-    background: black;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: black;
 }
 
 iframe {
-    position: absolute;
-    width: 177.7778%;
-    height: 100%;
-    left: -38.8889%;
-    top: 0;
-    border: 0;
+  position: absolute;
+  width: 177.7778%;
+  height: 100%;
+  left: -38.8889%;
+  top: 0;
+  border: 0;
 }
 </style>
 </head>
 
 <body>
-<div class="screen">
-    <iframe id="video"
-        allow="autoplay; encrypted-media; picture-in-picture"
-        allowfullscreen>
-    </iframe>
-</div>
+<iframe
+  id="video"
+  referrerpolicy="strict-origin-when-cross-origin"
+  allow="autoplay; encrypted-media; picture-in-picture"
+  allowfullscreen>
+</iframe>
 
 <script>
 const params = new URLSearchParams(location.search);
 const videoId = params.get("v") || "VIDEO_ID";
 
 document.getElementById("video").src =
-    "https://www.youtube-nocookie.com/embed/" +
-    encodeURIComponent(videoId) +
-    "?autoplay=1&mute=1&controls=0&loop=1&playlist=" +
-    encodeURIComponent(videoId);
+  "https://www.youtube.com/embed/" +
+  encodeURIComponent(videoId) +
+  "?autoplay=1&mute=1&controls=0&loop=1&playlist=" +
+  encodeURIComponent(videoId);
 </script>
 </body>
 </html>
