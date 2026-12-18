@@ -4,10 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
 <meta name="referrer" content="strict-origin">
 
-<title>Corsair Nautilus YouTube</title>
+<title>Nautilus YouTube</title>
 
 <style>
 * {
@@ -19,15 +18,6 @@
 html, body {
     width: 100%;
     height: 100%;
-    overflow: hidden;
-    background: black;
-}
-
-.video-container {
-    position: fixed;
-    inset: 0;
-    width: 100vw;
-    height: 100vh;
     overflow: hidden;
     background: black;
 }
@@ -45,30 +35,22 @@ iframe {
 
 <body>
 
-<div class="video-container">
-    <iframe
-        id="video"
-        referrerpolicy="strict-origin"
-        allow="autoplay; encrypted-media; picture-in-picture"
-        allowfullscreen>
-    </iframe>
-</div>
+<iframe
+    id="video"
+    referrerpolicy="strict-origin"
+    allow="autoplay; encrypted-media; picture-in-picture"
+    allowfullscreen>
+</iframe>
 
 <script>
-const params = new URLSearchParams(window.location.search);
-
+const params = new URLSearchParams(location.search);
 const videoId = params.get("v") || "dQw4w9WgXcQ";
 
-const videoURL =
+document.getElementById("video").src =
     "https://www.youtube.com/embed/" +
     encodeURIComponent(videoId) +
-    "?autoplay=1" +
-    "&mute=1" +
-    "&controls=0" +
-    "&loop=1" +
-    "&playlist=" + encodeURIComponent(videoId);
-
-document.getElementById("video").src = videoURL;
+    "?autoplay=1&mute=1&controls=0&loop=1&playlist=" +
+    encodeURIComponent(videoId);
 </script>
 
 </body>
