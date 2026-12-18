@@ -4,9 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="referrer" content="strict-origin">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 
-<title>Nautilus YouTube</title>
+<title>Nautilus LCD Player</title>
 
 <style>
 * {
@@ -22,35 +22,48 @@ html, body {
     background: black;
 }
 
+.video-container {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+}
+
 iframe {
     position: absolute;
     width: 177.7778%;
     height: 100%;
     left: -38.8889%;
     top: 0;
-    border: 0;
+    border: none;
 }
 </style>
 </head>
 
 <body>
 
-<iframe
-    id="video"
-    referrerpolicy="strict-origin"
-    allow="autoplay; encrypted-media; picture-in-picture"
-    allowfullscreen>
-</iframe>
+<div class="video-container">
+    <iframe
+        id="youtube"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="autoplay; encrypted-media; picture-in-picture"
+        allowfullscreen>
+    </iframe>
+</div>
 
 <script>
-const params = new URLSearchParams(location.search);
-const videoId = params.get("v") || "dQw4w9WgXcQ";
+const videoId = "NMrgC9202Kg";
 
-document.getElementById("video").src =
+const url =
     "https://www.youtube.com/embed/" +
-    encodeURIComponent(videoId) +
-    "?autoplay=1&mute=1&controls=0&loop=1&playlist=" +
-    encodeURIComponent(videoId);
+    videoId +
+    "?autoplay=1" +
+    "&mute=1" +
+    "&controls=0" +
+    "&loop=1" +
+    "&playlist=" + videoId +
+    "&rel=0";
+
+document.getElementById("youtube").src = url;
 </script>
 
 </body>
